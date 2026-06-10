@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity Hub - Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+    135deg,
+    #b892e8,
+    #8b5cf6
+    );
+}
+
+.container{
+    width:900px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.left{
+    flex:1;
+    background:linear-gradient(
+    180deg,
+    #c4b5fd,
+    #8b5cf6
+    );
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.left h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.left p{
+    text-align:center;
+}
+
+.right{
+    flex:1;
+    padding:50px;
+}
+
+.tabs{
+    display:flex;
+    margin-bottom:25px;
+}
+
+.tabs button{
+    flex:1;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    background:#eee;
+}
+
+.tabs button.active{
+    background:#8b5cf6;
+    color:white;
+}
+
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.submit-btn{
+    width:100%;
+    background:#8b5cf6;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.submit-btn:hover{
+    background:#7c3aed;
+}
+
+@media(max-width:768px){
+
+.container{
+    flex-direction:column;
+    width:95%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1>💜 Productivity Hub</h1>
+
+<p>
+Manage Tasks, Teams,
+Achievements and Productivity
+all in one place.
+</p>
+
+</div>
+
+<div class="right">
+
+<div class="tabs">
+
+<button
+class="active"
+onclick="showLogin()">
+Login
+</button>
+
+<button
+onclick="showSignup()">
+Sign Up
+</button>
+
+</div>
+
+<!-- LOGIN -->
+
+<div
+id="loginForm"
+class="form active">
+
+<h2>Welcome Back 👋</h2>
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Email">
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Password">
+
+<button
+class="submit-btn"
+onclick="login()">
+
+Login
+
+</button>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div
+id="signupForm"
+class="form">
+
+<h2>Create Account 🚀</h2>
+
+<input
+type="text"
+id="signupName"
+placeholder="Full Name">
+
+<input
+type="email"
+id="signupEmail"
+placeholder="Email">
+
+<input
+type="password"
+id="signupPassword"
+placeholder="Password">
+
+<button
+class="submit-btn"
+onclick="signup()">
+
+Create Account
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showLogin(){
+
+document
+.getElementById("loginForm")
+.classList.add("active");
+
+document
+.getElementById("signupForm")
+.classList.remove("active");
+
+document
+.querySelectorAll(".tabs button")[0]
+.classList.add("active");
+
+document
+.querySelectorAll(".tabs button")[1]
+.classList.remove("active");
+
+}
+
+function showSignup(){
+
+document
+.getElementById("signupForm")
+.classList.add("active");
+
+document
+.getElementById("loginForm")
+.classList.remove("active");
+
+document
+.querySelectorAll(".tabs button")[1]
+.classList.add("active");
+
+document
+.querySelectorAll(".tabs button")[0]
+.classList.remove("active");
+
+}
+
+function signup(){
+
+const name =
+document.getElementById(
+"signupName"
+).value;
+
+const email =
+document.getElementById(
+"signupEmail"
+).value;
+
+const password =
+document.getElementById(
+"signupPassword"
+).value;
+
+localStorage.setItem(
+"user",
+JSON.stringify({
+name,
+email,
+password
+})
+);
+
+alert(
+"Account Created Successfully!"
+);
+
+showLogin();
+
+}
+
+function login(){
+
+const email =
+document.getElementById(
+"loginEmail"
+).value;
+
+const password =
+document.getElementById(
+"loginPassword"
+).value;
+
+const user =
+JSON.parse(
+localStorage.getItem("user")
+);
+
+if(
+user &&
+user.email===email &&
+user.password===password
+){
+
+alert(
+"Login Successful!"
+);
+
+window.location.href=
+"index.html";
+
+}else{
+
+alert(
+"Invalid Credentials"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
